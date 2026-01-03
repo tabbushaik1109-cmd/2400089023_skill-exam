@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+    <body>
+        <h3>courses</h3>
+        <ul id = "list">
+            <li draggable = "true">HTML</li>
+            <li draggable = "true">node.js</li>
+            <li draggable = "true">React.js</li>
+            <li draggable = "true">css</li>
+            <li draggable = "true">dbms</li>
+            </ul>
+            <script>
+                let dragged;
+                document.addEventListener("dragstart",e =>dragged=e.target);
+                document.addEventListener("dragover",e => e.preventDefault());
+                document.addEventListener("drop",e =>{
+                    if(e.target.tagName==="LI"){
+                        e.target.before(dragged);
+                    }
+                });
+            </script>
+    </body>
+</html>
